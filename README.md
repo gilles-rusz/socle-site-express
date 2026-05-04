@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Socle Site Express
 
-## Getting Started
+Template **Site Express** avec design mode sombre, glassmorphism et gradients néon. Conçu pour des livraisons rapides : coachs, artisans, food trucks, thérapeutes.
 
-First, run the development server:
+## Design
+
+- **Mode sombre** — fond navy profond, ambiance premium
+- **Glassmorphism** — cartes semi-transparentes avec blur
+- **Gradients néon** — textes dégradés teal → or
+- **Effets glow** — halos lumineux sur les interactions
+- **3 sections** — Hero, Services, Contact (essentiel uniquement)
+
+## Fonctionnalités
+
+- **Responsive** — mobile-first, menu burger
+- **SEO optimisé** — métadonnées, Open Graph
+- **Formulaire de contact** — API avec rate limiting et validation
+- **Animations** — Framer Motion (scroll-triggered)
+- **Personnalisation** — un seul fichier `src/config/site.ts`
+- **Prix affichés** — badge sur chaque service
+
+## Installation
 
 ```bash
+git clone https://github.com/gilles-rusz/socle-site-express.git projet-client
+cd projet-client
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Personnalisation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Contenu (`src/config/site.ts`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```typescript
+export const siteConfig = {
+  name: "Boulangerie Martin",
+  tagline: "Artisan boulanger depuis 1985",
+  email: "contact@boulangerie-martin.fr",
+  phone: "+33 3 88 12 34 56",
 
-## Learn More
+  hero: {
+    overtitle: "Bienvenue chez",
+    title: "Boulangerie Martin",
+    subtitle: "Le goût de la tradition",
+    // ...
+  },
 
-To learn more about Next.js, take a look at the following resources:
+  services: {
+    items: [
+      { icon: "Sparkles", title: "Pains artisanaux", price: "1.20€ - 4.50€" },
+      // ...
+    ],
+  },
+};
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Couleurs (`src/app/globals.css`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```css
+@theme inline {
+  --color-neon-400: #2dd4bf;   /* Couleur principale (teal) */
+  --color-warm-400: #fbbf24;   /* Couleur accent (or) */
+  --color-base-950: #060a12;   /* Fond sombre */
+}
+```
 
-## Deploy on Vercel
+### 3. Déployer
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npx vercel --prod
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Structure
+
+```
+src/
+├── app/
+│   ├── api/contact/route.ts   # API contact sécurisée
+│   ├── globals.css            # Thème dark + glassmorphism
+│   ├── layout.tsx             # Layout + SEO
+│   └── page.tsx               # Page (3 sections)
+├── components/
+│   ├── Header.tsx             # Nav flottante glassmorphism
+│   ├── Hero.tsx               # Hero plein écran + stats
+│   ├── Services.tsx           # Cartes glass + prix
+│   ├── Contact.tsx            # Formulaire minimal
+│   └── Footer.tsx             # Réseaux sociaux
+└── config/
+    └── site.ts                # Configuration client
+```
+
+## Différences avec le socle Site Vitrine
+
+| | Site Vitrine | Site Express |
+|---|---|---|
+| Design | Fond blanc, classique | Mode sombre, glassmorphism |
+| Sections | 7 (Header→Footer) | 4 (Hero, Services, Contact, Footer) |
+| Cible | Entreprises établies | Artisans, coachs, food trucks |
+| Prix | Non affichés | Badges sur chaque service |
+| Offre | 1 490€ | 690€ |
+
+## Stack
+
+- Next.js 16 (App Router) • Tailwind CSS v4 • Framer Motion • Lucide React • TypeScript
+
+## Licence
+
+Usage interne Web RG Est.
